@@ -1,6 +1,6 @@
 node_modules
-public
-resources
+/public
+/resources
 .hugo_build.lock
 
 # Local Cloudflare state and credentials
