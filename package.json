@@ -21,7 +21,7 @@
     "preview": "wrangler dev --local"
   },
   "devDependencies": {
-    "@fullhuman/postcss-purgecss": "^4.0.3",
+    "@fullhuman/postcss-purgecss": "^9.1.0",
     "bulma": "^0.9.3",
     "cssnano": "^5.0.6",
     "eslint": "^7.29.0",
@@ -32,5 +32,10 @@
     "eslint-plugin-standard": "^5.0.0",
     "postcss-cli": "^8.3.1",
     "wrangler": "^4.165.0"
+  },
+  "overrides": {
+    "file-entry-cache": {
+      "flat-cache": "4.0.1"
+    }
   }
 }
