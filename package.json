@@ -23,7 +23,7 @@
   "devDependencies": {
     "@fullhuman/postcss-purgecss": "^9.1.0",
     "bulma": "^0.9.3",
-    "cssnano": "^5.0.6",
+    "cssnano": "^10.1.1",
     "eslint": "^7.29.0",
     "eslint-config-standard": "^16.0.3",
     "eslint-plugin-import": "^2.23.4",
