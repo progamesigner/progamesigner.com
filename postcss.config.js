@@ -8,15 +8,11 @@ module.exports = {
       keyframes: true
     }),
     require('cssnano')({
-      preset: [
-        'default',
-        {
-          autoprefixer: {},
-          discardComments: {
-            removeAll: true
-          }
+      options: {
+        discardComments: {
+          removeAll: true
         }
-      ]
+      }
     })
   ]
 }
