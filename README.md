@@ -15,7 +15,7 @@ npm run preview       # serve public/ with cf dev
 
 ## Deploying to Cloudflare
 
-The site runs on Cloudflare Workers with static assets and no Worker script. `deploy/wrangler.config.ts` tells `cf build` to package `public/`. The site has no Hugo 404 page, so unknown paths get Cloudflare's default 404 response.
+The site runs on Cloudflare Workers with static assets and no Worker script. `deploy/vite.config.ts` uses Cloudflare Vite plugin 2.x to package `public/`. The site has no Hugo 404 page, so unknown paths get Cloudflare's default 404 response.
 
 GitHub Actions runs `cf build` and deploys the site with `.github/workflows/deploy.yaml`, which also pins the Hugo and Node.js versions. A push to `main` deploys to production. A push to any other branch uploads a preview version under an alias named after the branch, and the run summary shows its URL. The workflow needs the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The custom domain `progamesigner.com` is set under the Worker's Settings > Domains & Routes. `deploy/cloudflare.config.ts` turns off the production `workers.dev` URL and keeps preview URLs on.
 
