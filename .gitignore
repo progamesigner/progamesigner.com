@@ -3,7 +3,8 @@ public
 resources
 .hugo_build.lock
 
-# Local Wrangler state and credentials
+# Local Cloudflare state and credentials
+.cloudflare/
 .wrangler/
 .dev.vars*
 .env*

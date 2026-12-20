@@ -13,12 +13,12 @@
     "url": "git+https://github.com/progamesigner/progamesigner.com.git"
   },
   "scripts": {
-    "deploy": "wrangler deploy",
+    "deploy": "cd deploy && cf build && cf deploy --prebuilt",
     "deploy:prod": "hugo --environment production --enableGitInfo --minify",
     "deploy:watch": "hugo serve --buildDrafts --buildFuture --environment development",
     "build:dev": "hugo --buildDrafts --buildFuture --environment development",
     "build": "npm run deploy:prod",
-    "preview": "wrangler dev --local"
+    "preview": "cd deploy && cf dev"
   },
   "devDependencies": {
     "@fullhuman/postcss-purgecss": "^9.1.0",
@@ -30,12 +30,14 @@
     "eslint-plugin-node": "^11.1.0",
     "eslint-plugin-promise": "^5.1.0",
     "eslint-plugin-standard": "^5.0.0",
-    "postcss-cli": "^8.3.1",
-    "wrangler": "^4.165.0"
+    "postcss-cli": "^8.3.1"
   },
   "overrides": {
     "file-entry-cache": {
       "flat-cache": "4.0.1"
     }
-  }
+  },
+  "workspaces": [
+    "deploy"
+  ]
 }
