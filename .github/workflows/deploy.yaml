@@ -54,6 +54,18 @@ jobs:
       run: |
         npx cf build --mode production
         npx cf deploy --prebuilt --mode production --message "${GITHUB_SHA::7}"
+    - name: Build the 2026 site for the preview
+      # The redesign lives in site/ until launch, so a branch that has it
+      # previews the new site in place of the Hugo build. main is unchanged.
+      if: github.ref != 'refs/heads/main' && hashFiles('site/package.json') != ''
+      working-directory: site
+      env:
+        ASTRO_TELEMETRY_DISABLED: '1'
+      run: |
+        npm ci
+        npm run build
+        rm -rf ../public
+        cp -R dist ../public
     - name: Upload preview
       working-directory: deploy
       # Dependabot runs cannot read repository secrets, so they only build.

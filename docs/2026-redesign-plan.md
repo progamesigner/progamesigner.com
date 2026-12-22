@@ -1,6 +1,6 @@
 # progamesigner.com 2026 改版與作品集計畫
 
-> 狀態：M1、M2、M3 完成（2026-10-13），下一步 M4 互動與動畫。Swiss v2 設計稿已確認。新站在 `site/`，正式站與 Netlify 設定未變動。
+> 狀態：M1、M2、M3 完成（2026-10-13），下一步 M4 互動與動畫。Swiss v2 設計稿已確認。新站在 `site/`。2026-12-22 接上改用 Cloudflare Workers 部署的 main，分支預覽改建 `site/`，正式站不變。
 > 盤點日期：2026-10-13。版本號為當日 npm／repo 查證值，動工時再確認。
 
 ## 1. 現況盤點
@@ -189,7 +189,7 @@ og: ./bragi/og.png        # 1200×630
 | 項目 | 狀態 |
 | --- | --- |
 | GA4 Measurement ID | 使用者尚未提供；`site/src/site.config.ts` 留空時不載入 GA |
-| Netlify deploy preview | 是否為此 branch 開啟，由使用者決定 |
+| 分支預覽 | 2026-12-22 改用 Cloudflare Workers 預覽：`deploy.yaml` 在非 main 分支建 `site/` 並上傳以分支命名的預覽 |
 
 ### 設計稿
 
@@ -262,7 +262,7 @@ accent 備選：鼠尾草綠 `#5E7F6B`、灰藍 `#4F6D8F`、赭黃 `#B8862E`，�
 - [x] 公鑰 `site/public/pgp.asc` 只含有效金鑰。
 - [x] GitHub Actions（`.github/workflows/site.yml`）：`astro check`、Biome、build、上傳 `dist`。
 - [ ] 連結檢查、Lighthouse CI。
-- [ ] Netlify deploy preview：需使用者決定是否為此 branch 開啟（見下）。
+- [x] 分支預覽：Cloudflare Workers 預覽，網址在 Deploy 執行摘要裡（2026-12-22）。
 
 2026-10-13 本機驗證：`astro check` 0 錯誤、Biome 通過、11 頁 build 成功；Playwright 確認 hover 預覽切換、深淺色切換、client router 換頁正常，無 console 錯誤。
 
