@@ -29,7 +29,7 @@ const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeComp
       <p class="max-w-3xl text-[clamp(1.5rem,2.5vw,2rem)] leading-tight font-semibold tracking-tight">{t('work.lead')}</p>
     </header>
 
-    <div role="group" aria-label={t('work.filter')} class="flex flex-wrap items-center gap-2" data-work-filter hidden>
+    <div role="group" aria-label={t('work.filter')} class="flex flex-wrap items-center gap-2" data-work-filter>
       <span class="mr-2 meta uppercase">{t('work.filter')}</span>
       <button type="button" data-tag="" aria-pressed="true" class="chip">{t('work.filterAll')}</button>
       {
@@ -60,8 +60,8 @@ const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeComp
                       href={project.data.links.source ?? project.data.links.try}
                       class="index-row flex items-baseline justify-between gap-4 py-3"
                     >
-                      <span class="flex flex-col">
-                        <span class="index-name font-semibold">{project.data.name}</span>
+                      <span class="flex min-w-0 flex-1 flex-col">
+                        <span class="index-name font-semibold whitespace-nowrap">{project.data.name}</span>
                         <span class="text-sm text-muted">{project.data.tagline[locale]}</span>
                       </span>
                       <span aria-hidden="true" class="index-arrow text-accent">
@@ -95,6 +95,12 @@ const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeComp
 </Base>
 
 <style>
+  /* The filter needs JavaScript; without it every project shows. */
+  @media (scripting: none) {
+    [data-work-filter] {
+      display: none;
+    }
+  }
   .chip {
     min-height: 2.25rem;
     padding: 0 0.75rem;
@@ -114,12 +120,11 @@ const tags = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeComp
 </style>
 
 <script>
-  // Progressive enhancement: without JS every project shows and the filter stays hidden.
+  // Progressive enhancement: without JS every project shows.
   document.addEventListener('astro:page-load', () => {
     const root = document.querySelector<HTMLElement>('[data-work]');
     const filter = root?.querySelector<HTMLElement>('[data-work-filter]');
     if (!root || !filter) return;
-    filter.hidden = false;
     const items = [...root.querySelectorAll<HTMLElement>('[data-stack]')];
     const sections = [...root.querySelectorAll<HTMLElement>('[data-work-section]')];
     const count = root.querySelector<HTMLElement>('[data-work-count]');
