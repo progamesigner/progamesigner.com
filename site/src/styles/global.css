@@ -150,3 +150,18 @@
     transition: none;
   }
 }
+
+.command-dialog {
+  width: min(40rem, 100vw - 2rem);
+  max-height: min(32rem, 100dvh - 4rem);
+  margin: max(1rem, 12dvh) auto auto;
+  overflow: hidden;
+  &:modal {
+    overscroll-behavior: contain;
+  }
+  &::backdrop {
+    background: oklch(20% 0.002 106.6 / 0.45);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}

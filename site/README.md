@@ -25,6 +25,10 @@ Node 24 or later.
 - `src/i18n/ui.ts`: interface strings for English and Traditional Chinese.
 - `public/pgp.asc`: the current OpenPGP public key only.
 
+## Command menu
+
+⌘K or Ctrl K opens a search over projects, pages and the other language. `CommandMenu.astro` builds the list; React and Motion (`command-menu.tsx`) load the first time someone opens it.
+
 ## Fonts
 
 The build downloads Noto Sans TC from Google Fonts with only the characters found in `src/`, so it needs network access. Archivo and IBM Plex Mono come from npm.

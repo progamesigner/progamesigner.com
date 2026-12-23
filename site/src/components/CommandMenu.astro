@@ -1,0 +1,88 @@
+---
+import { type Locale, localeFromUrl, localizePath, switchLocalePath, translator } from '../i18n/ui';
+import { getProjects, primaryLink } from '../lib/projects';
+import type { Command } from './command-menu';
+
+const locale = localeFromUrl(Astro.url);
+const t = translator(locale);
+const other: Locale = locale === 'en' ? 'zh-tw' : 'en';
+
+const pages: Command[] = [
+  { label: t('nav.home'), href: localizePath('/', locale) },
+  { label: t('nav.work'), href: localizePath('/work/', locale) },
+  { label: t('nav.contact'), href: localizePath('/contact/', locale) },
+  { label: t('nav.blog'), detail: '0x148.com', href: 'https://0x148.com' },
+].map((page) => ({ ...page, group: t('command.pages') }));
+
+const projects: Command[] = (await getProjects()).map((project) => {
+  const href = primaryLink(project);
+  return {
+    group: t('command.projects'),
+    label: project.data.name,
+    detail: project.data.tagline[locale],
+    keywords: project.data.stack.join(' '),
+    href: href.startsWith('/') ? localizePath(href, locale) : href,
+  };
+});
+
+const language: Command = {
+  group: t('nav.language'),
+  label: other === 'en' ? 'English' : '繁體中文',
+  keywords: 'language 語言 中文 English',
+  href: switchLocalePath(Astro.url, other),
+};
+
+const props = {
+  commands: [...projects, ...pages, language],
+  text: { title: t('command.title'), placeholder: t('command.placeholder'), empty: t('command.empty') },
+};
+---
+
+<button
+  type="button"
+  data-command-open
+  aria-label={t('command.title')}
+  aria-haspopup="dialog"
+  aria-keyshortcuts="Meta+K Control+K"
+  class="flex h-9 min-w-11 cursor-pointer items-center justify-center gap-2 border border-rule bg-surface px-2.5 text-ink"
+>
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4.5 4.5"></path></svg>
+  <kbd class="w-11 font-mono text-[11px] tracking-normal normal-case" data-command-hint>Ctrl K</kbd>
+</button>
+<div class="contents" data-command-menu data-props={JSON.stringify(props)}></div>
+
+<style>
+  /* The shortcut hint only helps people who have a keyboard. */
+  @media (pointer: coarse), (width < 40rem) {
+    kbd {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    button {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // React and Motion load on first open, so pages stay light until the menu is used.
+  async function open() {
+    const host = document.querySelector<HTMLElement>('[data-command-menu]');
+    if (!host || host.querySelector('dialog[open]')) return;
+    const { openCommandMenu } = await import('./command-menu');
+    openCommandMenu(host);
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key.toLowerCase() !== 'k' || !(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    open();
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    const hint = document.querySelector('[data-command-hint]');
+    if (hint && /Mac|iPhone|iPad/.test(navigator.userAgent)) hint.textContent = '⌘ K';
+    document.querySelector('[data-command-open]')?.addEventListener('click', open);
+  });
+</script>

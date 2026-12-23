@@ -1,6 +1,6 @@
 # progamesigner.com 2026 改版與作品集計畫
 
-> 狀態：M1、M2、M3 完成（2026-10-13），下一步 M4 互動與動畫。Swiss v2 設計稿已確認。新站在 `site/`。2026-12-22 接上改用 Cloudflare Workers 部署的 main，分支預覽改建 `site/`，正式站不變。
+> 狀態：M1 至 M3 於 2026-10-13 完成，M4 於 2026-12-24 完成，下一步 M5 上線。Swiss v2 設計稿已確認。新站在 `site/`。2026-12-22 接上改用 Cloudflare Workers 部署的 main，分支預覽改建 `site/`，正式站不變。
 > 盤點日期：2026-10-13。版本號為當日 npm／repo 查證值，動工時再確認。
 
 ## 1. 現況盤點
@@ -147,7 +147,7 @@ og: ./bragi/og.png        # 1200×630
 
 1. ~~個人照片~~：不放照片（2026-10-13 決定），首頁以文字與作品為主。
 2. 自我介紹：中英各一段；GitHub profile README 的 `about` 可當底稿。
-3. Bragi 登入後的校對與朗讀畫面（需要使用者登入後擷取）。其餘上線工具的桌機／手機、淺色／深色截圖已於 2026-10-13 用 Playwright 擷取。
+3. ~~Bragi 登入後的畫面~~：已於 2026-12-24 擷取取圖、校對、朗讀，中英各一套，劇本是自己寫的範例。其餘上線工具的桌機／手機、淺色／深色截圖已於 2026-10-13 用 Playwright 擷取。
 4. Odin、Homelab 個案想強調的重點（例如 agent 數、重建時間）。目前的成果只寫公開 repo 查得到的數字。
 5. ~~GPG~~：已從 GitHub 取得。唯一有效的金鑰為 RSA 4096，指紋 `11BE C92C 7365 6BE7 C4D1  EC61 546B 7387 8102 7B88`，uid 是 progamesigner@gmail.com。網站信箱維持 outlook，金鑰照實標示 gmail uid（見第 4 節）。網站只放這把金鑰，不連到含過期工作金鑰的 `github.com/progamesigner.gpg`。
 
@@ -218,7 +218,7 @@ og: ./bragi/og.png        # 1200×630
 
 accent 備選：鼠尾草綠 `#5E7F6B`、灰藍 `#4F6D8F`、赭黃 `#B8862E`，各有對應的深色版本。
 
-字型：Archivo（可變字型，寬度 62–125、粗細 300–900）做標題與內文；Noto Sans TC 處理中文；IBM Plex Mono 做編號與後設資訊。
+字型：Archivo（可變字型，寬度 62–125、粗細 300–900）做標題與內文；Noto Sans TC 處理中文，建置時從 Google Fonts 只取網站用到的字；IBM Plex Mono 做編號與後設資訊。
 
 #### 現代技術與互動
 
@@ -228,8 +228,8 @@ accent 備選：鼠尾草綠 `#5E7F6B`、灰藍 `#4F6D8F`、赭黃 `#B8862E`，�
 | 頁面轉場 | Astro `<ClientRouter />`（View Transitions API）：索引列的專案名稱轉場成個案頁大標 |
 | 可變字型 | 索引列 hover／focus 時 `font-stretch` 由 80% 展開到 112% |
 | 索引預覽 | 桌機版 hover 或鍵盤 focus 某列時，右側預覽切換成該作品截圖；沒有 UI 的作品顯示字體卡 |
-| 捲動動畫 | CSS scroll-driven animations 做區塊淡入與技術跑馬燈；`prefers-reduced-motion` 時全部關閉 |
-| 指令選單 | ⌘K 開啟，搜尋作品、頁面與語言切換；React island + Motion，靜態資料由 build 產生 |
+| 捲動動畫 | CSS scroll-driven animations 做區塊淡入與技術跑馬燈；跑馬燈跟著捲動位置移動，不會自己跑；`prefers-reduced-motion` 時全部關閉 |
+| 指令選單 | ⌘K 開啟，搜尋作品、頁面與語言切換；React + Motion 在第一次開啟時才載入，資料由 build 產生 |
 | 版面 | Container queries 讓索引列在窄欄自動換行；全站零 JS 也能閱讀 |
 | 狀態 | 「近況」與「上線中」標記由作品資料的 `status` 欄位產生 |
 
@@ -260,7 +260,8 @@ accent 備選：鼠尾草綠 `#5E7F6B`、灰藍 `#4F6D8F`、赭黃 `#B8862E`，�
 - [x] GA4：只在 production 且設定 `PUBLIC_GA_ID` 時經 Partytown 載入；換頁時手動送 `page_view`。
 - [x] 公鑰 `site/public/pgp.asc` 只含有效金鑰。
 - [x] GitHub Actions（`.github/workflows/site.yml`）：`astro check`、Biome、build、上傳 `dist`。
-- [ ] 連結檢查、Lighthouse CI。
+- [x] 連結檢查。
+- [ ] Lighthouse CI（目前手動量測）。
 - [x] 分支預覽：Cloudflare Workers 預覽，網址在 Deploy 執行摘要裡（2026-12-22）。
 
 2026-10-13 本機驗證：`astro check` 0 錯誤、Biome 通過、11 頁 build 成功；Playwright 確認 hover 預覽切換、深淺色切換、client router 換頁正常，無 console 錯誤。
@@ -276,7 +277,7 @@ accent 備選：鼠尾草綠 `#5E7F6B`、灰藍 `#4F6D8F`、赭黃 `#B8862E`，�
 - [x] 雙語路由：所有內部連結統一帶結尾斜線（`trailingSlash: 'always'`），語言切換停在同一頁；中英字串以型別檢查保證鍵值一致。
 - [x] GA4 設定集中在 `site/src/site.config.ts`，ID 留空（placeholder），沒有合法 `G-` ID 時不載入、頁尾也不顯示 GA 說明。
 - [x] 內部連結檢查 `npm run check:links`（含頁內錨點），已加入 CI。
-- [ ] Lighthouse 四項 ≥ 95：待 deploy preview 或 CI 加入 Lighthouse 後量測。
+- [x] Lighthouse 四項 ≥ 95（2026-12-24 以手機模式量六頁）。分支預覽帶 `noindex`，SEO 分數要看本機或正式站。
 
 完成條件：中英兩版內容一致；Lighthouse 四項 ≥ 95。
 
@@ -286,18 +287,18 @@ accent 備選：鼠尾草綠 `#5E7F6B`、灰藍 `#4F6D8F`、赭黃 `#B8862E`，�
 - [x] 作品總覽頁 `/work/`、`/zh-tw/work/`：依 tier 分「精選作品／工具／社群／其他」四區，可用技術標籤篩選（無 JS 時全部顯示、篩選列隱藏）。導覽列「作品」改連到此頁，首頁索引加「看所有作品」。
 - [x] 3 篇精選個案頁（中英各 3 篇）：Odin、Bragi、Homelab。Odin 取代原本的 Muninn 與 Sleipnir 兩篇（2026-12-22 決定），用一張架構圖說明 Huginn、Muninn、Skírnir、Sleipnir 的分工；Bragi 與 Homelab 用流程圖。內容只寫公開 repo 查得到的事實，三篇都不是 `draft`。
 - [x] 工具、社群卡片（截圖、狀態、年份、技術標籤、Try／Source）與其他列表；只放有公開網址的專案。
-- [x] 工具站截圖已自動擷取；Bragi 個案目前只放登入畫面，校對與朗讀畫面待使用者提供。
+- [x] 工具站截圖已自動擷取；Bragi 個案放取圖、校對、朗讀三個畫面。
 - [x] 每個專案在 build 時用 Satori 產生 OG 圖 `/og/<project>.png`（英文文字，中英共用），個案頁使用該圖。
 
 完成條件：所有卡片連結有效；個案頁中英各 4 篇。
 
 ### M4 互動與動畫
 
-- [ ] 深淺色切換與 `light-dark()` token。
-- [ ] View Transitions：索引列到個案頁的標題轉場。
-- [ ] 索引預覽、可變字型 hover、scroll-driven 動畫。
-- [ ] ⌘K 指令選單（React island + Motion）。
-- [ ] 全部遵守 `prefers-reduced-motion`。
+- [x] 深淺色切換與 `light-dark()` token。
+- [x] View Transitions：索引列的專案名稱轉場成個案頁大標。
+- [x] 索引預覽、可變字型 hover（欄寬固定，展開時不會推動其他列）、scroll-driven 動畫。
+- [x] ⌘K／Ctrl K 指令選單（React + Motion）。
+- [x] 全部遵守 `prefers-reduced-motion`。
 
 完成條件：無 JS 時頁面仍可閱讀；Lighthouse 四項維持 ≥ 95。
 
