@@ -1,8 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
-import bragiDark from '../assets/projects/bragi-mobile-dark.png';
-import bragiLight from '../assets/projects/bragi-mobile-light.png';
+import captureEn from '../assets/projects/bragi-capture-en.png';
+import captureZh from '../assets/projects/bragi-capture-zh.png';
+import playEn from '../assets/projects/bragi-play-en.png';
+import playZh from '../assets/projects/bragi-play-zh.png';
+import reviewEn from '../assets/projects/bragi-review-en.png';
+import reviewZh from '../assets/projects/bragi-review-zh.png';
 import FlowDiagram from '../components/FlowDiagram.astro';
 import OdinArchitecture from '../components/OdinArchitecture.astro';
 import { localeFromUrl, localizePath, translator } from '../i18n/ui';
@@ -27,14 +31,25 @@ const zh = locale === 'zh-tw';
 const screens: Record<string, { src: ImageMetadata; alt: string; caption: string }[]> = {
   bragi: [
     {
-      src: bragiLight,
-      alt: zh ? 'Bragi 登入畫面，淺色' : 'Bragi sign-in screen, light theme',
-      caption: zh ? '01 · 登入' : '01 · Sign in',
+      src: zh ? captureZh : captureEn,
+      alt: zh
+        ? 'Bragi 取圖畫面：拍照、選擇圖片或匯入草稿'
+        : 'Bragi capture screen: take a photo, choose an image or import a draft',
+      caption: zh ? '01 · 取圖' : '01 · Capture',
     },
     {
-      src: bragiDark,
-      alt: zh ? 'Bragi 登入畫面，深色' : 'Bragi sign-in screen, dark theme',
-      caption: zh ? '02 · 深色模式' : '02 · Dark theme',
+      src: zh ? reviewZh : reviewEn,
+      alt: zh
+        ? 'Bragi 校對畫面：可以修改每段口白和語氣'
+        : 'Bragi review screen: edit the text and tone of each passage',
+      caption: zh ? '02 · 校對' : '02 · Review',
+    },
+    {
+      src: zh ? playZh : playEn,
+      alt: zh
+        ? 'Bragi 朗讀畫面，深色：正在播放第 1 段，共 3 段'
+        : 'Bragi playback screen, dark theme: playing passage 1 of 3',
+      caption: zh ? '03 · 朗讀（深色）' : '03 · Read aloud (dark)',
     },
   ],
 };
@@ -146,7 +161,7 @@ const shots = screens[project.id] ?? [];
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 400;
-    color: var(--color-accent);
+    color: var(--color-muted);
   }
   .case-body :global(:is(p, ul)) {
     max-width: 47.5rem;
