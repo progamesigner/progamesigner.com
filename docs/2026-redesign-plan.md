@@ -187,7 +187,7 @@ og: ./bragi/og.png        # 1200×630
 
 | 項目 | 狀態 |
 | --- | --- |
-| GA4 Measurement ID | 使用者尚未提供；`site/src/site.config.ts` 留空時不載入 GA |
+| GA4 Measurement ID | 2026-12-24 取得，由 `deploy.yaml` 只在 `main` 設定；預覽站不載入 GA |
 | 分支預覽 | 2026-12-22 改用 Cloudflare Workers 預覽：`deploy.yaml` 在非 main 分支建 `site/` 並上傳以分支命名的預覽 |
 
 ### 設計稿
@@ -243,7 +243,7 @@ accent 備選：鼠尾草綠 `#5E7F6B`、灰藍 `#4F6D8F`、赭黃 `#B8862E`，�
 - [x] 上線工具截圖、GPG 指紋。
 - [x] 分析方案（GA4）、聯絡信箱與 GPG。
 - [x] 使用者審閱 Swiss v2 設計稿（2026-10-13 確認）。
-- [ ] 使用者建立 GA4 property，提供 Measurement ID。
+- [x] 使用者建立 GA4 property，提供 Measurement ID（2026-12-24）。
 - [ ] 收齊第 3 節的素材，缺的標記為「上線後補」。
 
 完成條件：設計稿確認、取得 GA4 Measurement ID；精選 4 個專案的素材齊全或有替代方案。

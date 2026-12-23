@@ -4,9 +4,8 @@
  */
 
 /**
- * Google Analytics 4 measurement ID (`G-…`). Placeholder: empty until the
- * GA4 property exists. Set `PUBLIC_GA_ID` at build time.
- * Analytics stays off while this is empty or malformed.
+ * Google Analytics 4 measurement ID (`G-…`), set for production by the deploy
+ * workflow through `PUBLIC_GA_ID`. Analytics stays off while this is empty or malformed.
  */
 const gaMeasurementId: string = import.meta.env.PUBLIC_GA_ID ?? '';
 

@@ -35,4 +35,4 @@ The build downloads Noto Sans TC from Google Fonts with only the characters foun
 
 ## Analytics
 
-Google Analytics 4 loads only in production builds when `PUBLIC_GA_ID` (a `G-…` measurement ID) is set, and runs through Partytown.
+Google Analytics 4 loads only in production builds when `PUBLIC_GA_ID` (a `G-…` measurement ID) is set, and runs through Partytown. The deploy workflow sets it on `main` only, so previews are not counted. The site reports page views itself, so keep "Page changes based on browser history events" off in the GA4 stream's enhanced measurement.
