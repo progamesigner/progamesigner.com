@@ -2,8 +2,6 @@
 @import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
-@import "@fontsource/noto-sans-tc/400.css";
-@import "@fontsource/noto-sans-tc/700.css";
 
 /*
  * Colors follow the Swiss v2 design. Every token resolves through
@@ -41,9 +39,9 @@
   --color-accent: light-dark(oklch(61.2% 0.165 34.1), oklch(73.7% 0.131 36.2));
   --color-live: light-dark(oklch(58.6% 0.113 152.4), oklch(76.7% 0.131 152.4));
 
-  --font-sans: "Archivo Variable", "Noto Sans TC", ui-sans-serif, system-ui, sans-serif;
-  --font-cjk: "Noto Sans TC", "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-sans: "Archivo Variable", var(--font-noto-tc, system-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-cjk: var(--font-noto-tc, system-ui), "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", var(--font-noto-tc, system-ui), ui-monospace, monospace;
 }
 
 @layer base {
@@ -67,7 +65,7 @@
 }
 
 @utility display {
-  font-family: "Archivo Variable", "Noto Sans TC", sans-serif;
+  font-family: "Archivo Variable", var(--font-noto-tc, system-ui), sans-serif;
   font-weight: 850;
   font-stretch: 72%;
   text-transform: uppercase;
@@ -107,22 +105,13 @@
   transform: translateX(6px);
 }
 
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.ticker {
-  animation: ticker 40s linear infinite;
-}
-
 @keyframes pulse-dot {
   50% {
     opacity: 0.35;
   }
 }
 .pulse-dot {
-  animation: pulse-dot 2.4s ease-in-out infinite;
+  animation: pulse-dot 2.4s ease-in-out 2;
 }
 
 @supports (animation-timeline: view()) {
@@ -136,6 +125,17 @@
     animation: reveal linear both;
     animation-timeline: view();
     animation-range: entry 0% entry 40%;
+  }
+
+  /* The stack line moves with the scroll position, so it never runs on its own. */
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .ticker {
+    animation: ticker linear both;
+    animation-timeline: scroll(root);
   }
 }
 

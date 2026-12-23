@@ -57,7 +57,7 @@ const href = featured ? localizePath(caseStudyPath(project), locale) : (links.tr
       {stack.map((tech) => <li class="border border-rule px-2 py-0.5 font-mono text-[11px]">{tech}</li>)}
     </ul>
     <div class="relative z-10 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold">
-      {featured && <span class="text-accent">{t('work.readCase')} →</span>}
+      {featured && <span>{t('work.readCase')} <span aria-hidden="true" class="text-accent">→</span></span>}
       {!featured && links.try && <a class="link" href={links.try}>{t('case.try')} ↗</a>}
       {!featured && links.source && <a class="link" href={links.source}>{t('case.source')} ↗</a>}
     </div>
