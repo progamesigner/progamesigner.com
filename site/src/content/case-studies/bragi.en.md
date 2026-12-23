@@ -13,8 +13,8 @@ diagram:
 facts:
   - { value: "7", label: interface languages }
   - { value: "30", label: narration voices }
-  - { value: "342", label: end-to-end tests }
-  - { value: "0", label: images or audio stored on the server }
+  - { value: "346", label: end-to-end tests }
+  - { value: "0", label: "scripts, images or audio kept on Bragi's own server" }
 ---
 
 ## Problem
@@ -23,22 +23,24 @@ Story-driven board games ask one player to read long passages aloud while also r
 
 ## Constraints
 
-One person, one phone, at the table. No accounts, no setup, no full game-master platform.
+One person, one phone, at the table. No user accounts and no full game-master platform.
 
-The server keeps no images or audio, and logs never contain content or secrets.
+Sign-in takes a one-time code that the administrator sets up, so a visitor to the live site sees only the sign-in screen.
+
+Bragi's server keeps no scripts, images or audio, and its logs leave out images, scripts and credentials. The draft stays in the browser on the device. Google keeps each uploaded photo in Gemini Files for 48 hours, and clearing the draft in Bragi does not delete it there.
 
 ## How it works
 
-Take a photo of a script or card. Gemini turns it into an editable draft, so mistakes are fixed before anyone hears them.
+Take a photo of a script or card. The phone rotates and compresses the image, and Gemini turns it into an editable draft, so mistakes are fixed before anyone hears them.
 
-Bragi splits the text into passages and reads each one in a fitting tone. After every passage it stops and waits for the host to continue.
+Bragi splits the text into passages and notes a tone for each one, which the host can change. After every passage it stops and waits for the host to continue.
 
 ## Decisions
 
 - Pause after every passage: the host stays in control of pacing, which matters more than hands-free playback.
-- One voice for the whole story, chosen from 30, so characters do not drift between passages.
-- Voice previews are generated ahead of time in every supported language, trading a little storage for instant feedback.
+- A pronunciation fix changes only what is spoken. The text on screen stays as written.
+- Voice previews are generated ahead of time, one for each of the 30 voices in each of the 7 languages, so a tap plays at once without calling Gemini.
 
 ## Outcome
 
-Released as v1.1.0 in October 2026 and verified on iOS Safari and Android Chrome.
+Three releases shipped in October 2026: v1.0.0 on the 8th, v1.1.0 on the 10th and v1.2.0 on the 11th. The v1.1.0 release was verified on real iOS Safari and Android Chrome devices. The live site runs on Cloudflare Workers.

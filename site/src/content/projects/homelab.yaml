@@ -8,4 +8,9 @@ status: maintained
 year: "2019—"
 stack: ["Kubernetes", "Ansible"]
 links:
-  source: https://github.com/progamesigner/manifests
+  repos:
+    - { name: manifests, url: "https://github.com/progamesigner/manifests" }
+    - { name: playbooks, url: "https://github.com/progamesigner/playbooks" }
+    - { name: devcontainers, url: "https://github.com/progamesigner/devcontainers" }
+    - { name: devtools, url: "https://github.com/progamesigner/devtools" }
+    - { name: vscode-server, url: "https://github.com/progamesigner/vscode-server" }

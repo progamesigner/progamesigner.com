@@ -1,0 +1,426 @@
+---
+// The Odin architecture as a map of boxes and numbered connectors. The layout is
+// specific to this case study; every label comes from its frontmatter.
+type NodeId = 'person' | 'huginn' | 'muninn' | 'vault' | 'sleipnir' | 'skirnir' | 'agents';
+
+interface Props {
+  caption: string;
+  alt: string;
+  nodes: Record<NodeId, { label: string; detail: string }>;
+  flows: string[];
+}
+
+const { caption, alt, nodes, flows } = Astro.props;
+---
+
+<figure class="arch reveal flex flex-col gap-8">
+  <!-- One image to assistive technology; the numbered list below repeats it as text. -->
+  <div class="arch-map" role="img" aria-label={alt}>
+    <div class="node plain n-person">
+      <span class="name">{nodes.person.label}</span>
+      <span class="detail">{nodes.person.detail}</span>
+    </div>
+    <div class="conn c1"><span class="badge">1</span></div>
+    <div class="node n-huginn">
+      <span class="name display">{nodes.huginn.label}</span>
+      <span class="detail">{nodes.huginn.detail}</span>
+    </div>
+    <div class="conn c5"><span class="badge">5</span></div>
+    <div class="node n-muninn">
+      <span class="name display">{nodes.muninn.label}</span>
+      <span class="detail">{nodes.muninn.detail}</span>
+    </div>
+    <div class="conn c7"><span class="badge">7</span></div>
+    <div class="c24">
+      <div class="conn c2"><span class="badge">2</span></div>
+      <div class="conn c4"><span class="badge">4</span></div>
+    </div>
+    <div class="conn c6"><span class="badge">6</span></div>
+    <div class="pod n-sleipnir">
+      <div class="pod-grid">
+        <div class="node n-skirnir">
+          <span class="name display">{nodes.skirnir.label}</span>
+          <span class="detail">{nodes.skirnir.detail}</span>
+        </div>
+        <div class="conn c3"><span class="badge">3</span></div>
+        <div class="node plain n-agents">
+          <span class="name">{nodes.agents.label}</span>
+          <span class="detail">{nodes.agents.detail}</span>
+        </div>
+      </div>
+      <div class="pod-label">
+        <span class="name display">{nodes.sleipnir.label}</span>
+        <span class="detail">{nodes.sleipnir.detail}</span>
+      </div>
+    </div>
+    <div class="node plain n-vault">
+      <span class="name">{nodes.vault.label}</span>
+      <span class="detail">{nodes.vault.detail}</span>
+    </div>
+  </div>
+
+  <!-- role="list" keeps the list semantics Safari drops once the markers are removed. -->
+  <ol role="list" class="arch-flows">
+    {
+      flows.map((flow, index) => (
+        <li>
+          <span class="badge" aria-hidden="true">
+            {index + 1}
+          </span>
+          <span>{flow}</span>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption class="meta">{caption}</figcaption>
+</figure>
+
+<style>
+  .arch {
+    container-type: inline-size;
+  }
+
+  /* Narrow: one column of boxes, with a lane on each side for the two connectors that skip a box. */
+  .arch-map {
+    --lane: 2rem;
+    --stroke: 1.5px;
+    --head: 0.625rem;
+    --pod-pad: 0.5rem;
+    --pod-cols: minmax(0, 1fr) 2.75rem minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: var(--lane) minmax(0, 1fr) var(--lane);
+    grid-template-rows: auto 3.5rem auto 3.5rem auto 2.5rem auto 3.5rem auto;
+    color: var(--color-ink);
+  }
+  .n-person {
+    grid-area: 1 / 2;
+  }
+  .c1 {
+    grid-area: 2 / 2;
+  }
+  .n-huginn {
+    grid-area: 3 / 2;
+  }
+  .c24 {
+    grid-area: 4 / 2;
+  }
+  .n-sleipnir {
+    grid-area: 5 / 2;
+  }
+  .n-muninn {
+    grid-area: 7 / 2;
+  }
+  .c6 {
+    grid-area: 8 / 2;
+  }
+  .n-vault {
+    grid-area: 9 / 2;
+  }
+
+  .node,
+  .pod-label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .node {
+    padding: 1rem;
+    border: 1px solid var(--color-ink);
+    background: var(--color-surface);
+  }
+  /* Things outside the four services: the person, the agent CLIs and the files. */
+  .node.plain {
+    border-style: dashed;
+    background: transparent;
+  }
+  .name {
+    font-size: 1.125rem;
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  .name.display {
+    padding-top: 0.15em;
+    font-size: 1.75rem;
+    line-height: 0.95;
+    font-weight: 850;
+  }
+  .detail {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--color-muted);
+  }
+  .pod {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pod-pad);
+    padding: var(--pod-pad);
+    border: 1px solid var(--color-ink);
+    background: var(--color-hover);
+  }
+  .pod-grid {
+    display: grid;
+    grid-template-columns: var(--pod-cols);
+  }
+  /* Two boxes share a phone's width here, so their padding and names shrink with the figure. */
+  .pod .node {
+    padding: 0.625rem;
+  }
+  .pod .name.display {
+    font-size: clamp(1rem, 6cqi, 1.5rem);
+  }
+  .pod .detail {
+    font-size: clamp(0.75rem, 4.2cqi, 0.8125rem);
+  }
+  .pod-label {
+    min-height: 3.5rem;
+    justify-content: center;
+  }
+
+  .conn {
+    position: relative;
+  }
+  /* Arrowheads are clipped squares, so they follow the text colour in every theme. */
+  .conn::before,
+  .conn::after {
+    position: absolute;
+    width: var(--head);
+    height: var(--head);
+    background: currentColor;
+  }
+  .badge {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: var(--color-bg);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+  .conn .badge {
+    position: absolute;
+    box-shadow: 0 0 0 3px var(--color-bg);
+  }
+
+  /* Vertical connectors: a line down the middle of the cell. */
+  .c1,
+  .c2,
+  .c4,
+  .c6 {
+    justify-self: center;
+    border-inline-start: var(--stroke) solid currentColor;
+  }
+  :is(.c1, .c2, .c4, .c6) .badge {
+    top: 50%;
+    left: calc(var(--stroke) / -2);
+    translate: -50% -50%;
+  }
+  :is(.c1, .c2, .c4, .c6)::before {
+    content: '';
+    top: 0;
+    left: calc(var(--stroke) / -2);
+    translate: -50% 0;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+  :is(.c1, .c6)::after {
+    content: '';
+    bottom: 0;
+    left: calc(var(--stroke) / -2);
+    translate: -50% 0;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+
+  /* 2 and 4 rise from the boxes inside the pod, so their cell repeats the pod's columns. */
+  .c24 {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: var(--pod-cols);
+    margin-block-end: calc(-1 * var(--pod-pad) - 1px);
+    padding-inline: calc(var(--pod-pad) + 1px);
+  }
+  .c2 {
+    grid-column: 1;
+  }
+  .c4 {
+    grid-column: 3;
+  }
+  .c3 {
+    align-self: center;
+    border-block-start: var(--stroke) solid currentColor;
+  }
+  .c3 .badge {
+    top: calc(var(--stroke) / -2);
+    left: 50%;
+    translate: -50% -50%;
+  }
+  .c3::after {
+    content: '';
+    top: calc(var(--stroke) / -2);
+    right: 0;
+    translate: 0 -50%;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  /* 7 runs down the left lane from the person to the pod's label. */
+  .c7 {
+    grid-area: 1 / 1 / 6 / 2;
+    margin-block: 1.75rem;
+    margin-inline-start: 0.75rem;
+    border: solid currentColor;
+    border-width: var(--stroke) 0 var(--stroke) var(--stroke);
+  }
+  .c7 .badge {
+    top: 50%;
+    left: calc(var(--stroke) / -2);
+    translate: -50% -50%;
+  }
+  .c7::after {
+    content: '';
+    right: 0;
+    bottom: calc(var(--stroke) / -2);
+    translate: 0 50%;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  /* 5 runs down the right lane from Huginn to Muninn. */
+  .c5 {
+    grid-area: 3 / 3 / 7 / 4;
+    margin-block: 1.75rem -1.75rem;
+    margin-inline-end: 0.75rem;
+    border: solid currentColor;
+    border-width: var(--stroke) var(--stroke) var(--stroke) 0;
+  }
+  .c5 .badge {
+    top: 50%;
+    right: calc(var(--stroke) / -2);
+    translate: 50% -50%;
+  }
+  .c5::after {
+    content: '';
+    bottom: calc(var(--stroke) / -2);
+    left: 0;
+    translate: 0 50%;
+    clip-path: polygon(100% 0, 0 50%, 100% 100%);
+  }
+
+  .arch-flows {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 0.875rem 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .arch-flows li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+  .arch-flows .badge {
+    translate: 0 0.2rem;
+  }
+
+  /* Wide: the person, Huginn and Muninn in a row, with the pod and the vault beneath them. */
+  @container (min-width: 58rem) {
+    .arch-map {
+      --pod-pad: 1.25rem;
+      --pod-cols: minmax(0, 1fr) 4.5rem minmax(0, 1.4fr);
+      grid-template-columns: minmax(0, 1fr) 5.5rem minmax(0, 2.2fr) 5.5rem minmax(0, 1fr);
+      grid-template-rows: auto 5.5rem auto;
+    }
+    .n-person {
+      grid-area: 1 / 1;
+    }
+    .c1 {
+      grid-area: 1 / 2;
+    }
+    .n-huginn {
+      grid-area: 1 / 3;
+    }
+    .c5 {
+      grid-area: 1 / 4;
+    }
+    .n-muninn {
+      grid-area: 1 / 5;
+    }
+    .c24 {
+      grid-area: 2 / 3;
+    }
+    .c6 {
+      grid-area: 2 / 5;
+    }
+    .n-sleipnir {
+      grid-area: 3 / 3;
+    }
+    .n-vault {
+      grid-area: 3 / 5;
+      align-self: start;
+    }
+    .node,
+    .pod .node {
+      padding: 1.25rem;
+    }
+    .name.display {
+      font-size: 2.25rem;
+    }
+    /* Skírnir's box is the narrowest, so names inside the pod grow with the figure up to that size. */
+    .pod .name.display {
+      font-size: clamp(1.25rem, 6.2cqi - 2.3rem, 2.25rem);
+    }
+
+    /* 1 and 5 turn into horizontal lines between the boxes of the top row. */
+    .c1,
+    .c5 {
+      align-self: center;
+      justify-self: stretch;
+      margin: 0;
+      border: 0;
+      border-block-start: var(--stroke) solid currentColor;
+    }
+    :is(.c1, .c5) .badge {
+      top: calc(var(--stroke) / -2);
+      right: auto;
+      left: 50%;
+      translate: -50% -50%;
+    }
+    .c1::before {
+      top: calc(var(--stroke) / -2);
+      left: 0;
+      translate: 0 -50%;
+      clip-path: polygon(100% 0, 0 50%, 100% 100%);
+    }
+    :is(.c1, .c5)::after {
+      top: calc(var(--stroke) / -2);
+      right: 0;
+      bottom: auto;
+      left: auto;
+      translate: 0 -50%;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+    }
+
+    /* 7 drops from the person and turns right into the pod's label. */
+    .c7 {
+      grid-area: 2 / 1 / 4 / 3;
+      margin-block: 0 1.75rem;
+      margin-inline-start: 2.5rem;
+      border-width: 0 0 var(--stroke) var(--stroke);
+    }
+  }
+
+  /* Forced colours repaint backgrounds, so the arrowheads and badges name system colours instead. */
+  @media (forced-colors: active) {
+    .conn::before,
+    .conn::after {
+      background: CanvasText;
+    }
+    .badge {
+      border-color: CanvasText;
+    }
+  }
+</style>

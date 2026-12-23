@@ -91,8 +91,7 @@ Astro 7（2026-10-13 npm 為 7.3.8）靜態輸出，Tailwind CSS 4，作品用 c
 
 | 專案 | 理由 |
 | --- | --- |
-| **Muninn** | 目前主力；Rust 寫的 MCP 記憶服務，多租戶 scope 設計，最能代表近期技術方向 |
-| **Sleipnir** | 從手機指揮整組 agent，與 Muninn 互相襯托「讓 agent 有記憶、有地方住」的主題 |
+| **Odin**（Huginn、Muninn、Skírnir、Sleipnir） | 合成一個個案（2026-12-22 決定）：自架的 AI agent 平台，用一張架構圖說明四個服務的分工，最能代表近期技術方向 |
 | **Bragi** | 已上線產品（bragi.0x148.com）：手機優先、拍照 OCR → 語氣化 TTS、多語系、完整 E2E，最接近一般使用者能直接體驗的作品 |
 | **Homelab**（manifests、playbooks、devcontainers、devtools、vscode-server） | 合成一個個案：整套環境可由程式碼重建，展示基礎設施能力 |
 
@@ -149,7 +148,7 @@ og: ./bragi/og.png        # 1200×630
 1. ~~個人照片~~：不放照片（2026-10-13 決定），首頁以文字與作品為主。
 2. 自我介紹：中英各一段；GitHub profile README 的 `about` 可當底稿。
 3. Bragi 登入後的校對與朗讀畫面（需要使用者登入後擷取）。其餘上線工具的桌機／手機、淺色／深色截圖已於 2026-10-13 用 Playwright 擷取。
-4. Muninn、Sleipnir、Homelab 個案的成果數據或想強調的重點（例如服務數量、agent 數、重建時間）。
+4. Odin、Homelab 個案想強調的重點（例如 agent 數、重建時間）。目前的成果只寫公開 repo 查得到的數字。
 5. ~~GPG~~：已從 GitHub 取得。唯一有效的金鑰為 RSA 4096，指紋 `11BE C92C 7365 6BE7 C4D1  EC61 546B 7387 8102 7B88`，uid 是 progamesigner@gmail.com。網站信箱維持 outlook，金鑰照實標示 gmail uid（見第 4 節）。網站只放這把金鑰，不連到含過期工作金鑰的 `github.com/progamesigner.gpg`。
 
 ## 4. 決策
@@ -285,9 +284,9 @@ accent 備選：鼠尾草綠 `#5E7F6B`、灰藍 `#4F6D8F`、赭黃 `#B8862E`，�
 
 - [x] content collection schema 嚴格驗證（`.strict()`，缺 tagline、連結或 diagram 步驟不足時 build 失敗）；個案新增 `diagram` 欄位。
 - [x] 作品總覽頁 `/work/`、`/zh-tw/work/`：依 tier 分「精選作品／工具／社群／其他」四區，可用技術標籤篩選（無 JS 時全部顯示、篩選列隱藏）。導覽列「作品」改連到此頁，首頁索引加「看所有作品」。
-- [x] 4 篇精選個案頁（中英各 4 篇）皆有流程圖。Bragi 為正式內容；Muninn、Sleipnir、Homelab 依公開 README 撰寫問題／限制／運作方式／決策，「成果」為 `PLACEHOLDER`，三篇仍為 `draft: true`（noindex、不進 sitemap）。
+- [x] 3 篇精選個案頁（中英各 3 篇）：Odin、Bragi、Homelab。Odin 取代原本的 Muninn 與 Sleipnir 兩篇（2026-12-22 決定），用一張架構圖說明 Huginn、Muninn、Skírnir、Sleipnir 的分工；Bragi 與 Homelab 用流程圖。內容只寫公開 repo 查得到的事實，三篇都不是 `draft`。
 - [x] 工具、社群卡片（截圖、狀態、年份、技術標籤、Try／Source）與其他列表；只放有公開網址的專案。
-- [x] 工具站截圖已自動擷取；Bragi 校對與朗讀畫面仍是標示 `PLACEHOLDER` 的空框，待使用者提供。
+- [x] 工具站截圖已自動擷取；Bragi 個案目前只放登入畫面，校對與朗讀畫面待使用者提供。
 - [x] 每個專案在 build 時用 Satori 產生 OG 圖 `/og/<project>.png`（英文文字，中英共用），個案頁使用該圖。
 
 完成條件：所有卡片連結有效；個案頁中英各 4 篇。

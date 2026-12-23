@@ -1,0 +1,15 @@
+order: 1
+tier: featured
+name: Odin
+tagline:
+  en: "A self-hosted platform for AI agents: conversations, memory, runners and a place for them to live."
+  zh-tw: "自架的 AI agent 平台：對話、記憶、執行工作的 runner，還有 agent 住的地方。"
+status: maintained
+year: "2026"
+stack: ["Rust", "Python", "Go", "MCP", "Containers"]
+links:
+  repos:
+    - { name: Huginn, url: "https://github.com/progamesigner/huginn" }
+    - { name: Muninn, url: "https://github.com/progamesigner/muninn" }
+    - { name: Skírnir, url: "https://github.com/progamesigner/skirnir" }
+    - { name: Sleipnir, url: "https://github.com/progamesigner/sleipnir" }

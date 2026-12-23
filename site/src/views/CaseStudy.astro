@@ -4,6 +4,7 @@ import { render } from 'astro:content';
 import bragiDark from '../assets/projects/bragi-mobile-dark.png';
 import bragiLight from '../assets/projects/bragi-mobile-light.png';
 import FlowDiagram from '../components/FlowDiagram.astro';
+import OdinArchitecture from '../components/OdinArchitecture.astro';
 import { localeFromUrl, localizePath, translator } from '../i18n/ui';
 import Base from '../layouts/Base.astro';
 import { type CaseStudy, caseStudyPath, type Project } from '../lib/projects';
@@ -22,22 +23,18 @@ const t = translator(locale);
 const { Content } = await render(study);
 const no = (n: number) => String(n).padStart(2, '0');
 
-// Screens per project. Entries without `src` are placeholders for captures that
-// still need a signed-in session; they render as a labelled empty frame.
 const zh = locale === 'zh-tw';
-const screens: Record<string, { src?: ImageMetadata; alt: string; caption: string }[]> = {
+const screens: Record<string, { src: ImageMetadata; alt: string; caption: string }[]> = {
   bragi: [
     {
       src: bragiLight,
       alt: zh ? 'Bragi 登入畫面，淺色' : 'Bragi sign-in screen, light theme',
       caption: zh ? '01 · 登入' : '01 · Sign in',
     },
-    { alt: zh ? '校對畫面' : 'Proofread screen', caption: zh ? '02 · 校對' : '02 · Proofread' },
-    { alt: zh ? '朗讀畫面' : 'Narration screen', caption: zh ? '03 · 朗讀' : '03 · Narrate' },
     {
       src: bragiDark,
       alt: zh ? 'Bragi 登入畫面，深色' : 'Bragi sign-in screen, dark theme',
-      caption: zh ? '深色模式' : 'Dark theme',
+      caption: zh ? '02 · 深色模式' : '02 · Dark theme',
     },
   ],
 };
@@ -74,9 +71,10 @@ const shots = screens[project.id] ?? [];
         </div>
         <div class="flex flex-col gap-1">
           <dt class="meta uppercase">{t('case.links')}</dt>
-          <dd class="flex gap-4">
+          <dd class="flex flex-wrap gap-x-4 gap-y-1">
             {project.data.links.try && <a class="link" href={project.data.links.try}>{t('case.try')} ↗</a>}
             {project.data.links.source && <a class="link" href={project.data.links.source}>{t('case.source')} ↗</a>}
+            {project.data.links.repos.map((repo) => <a class="link" href={repo.url}>{repo.name} ↗</a>)}
           </dd>
         </div>
       </dl>
@@ -84,16 +82,10 @@ const shots = screens[project.id] ?? [];
 
     {
       shots.length > 0 && (
-        <section aria-label={t('case.screens')} class="grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-6 bg-hover p-6 sm:p-12">
+        <section aria-label={t('case.screens')} class="grid grid-cols-[repeat(auto-fit,minmax(13rem,17rem))] justify-center gap-6 bg-hover p-6 sm:p-12">
           {shots.map((shot) => (
             <figure class="flex flex-col gap-3">
-              {shot.src ? (
-                <Image src={shot.src} alt={shot.alt} widths={[320, 640]} sizes="(min-width: 768px) 22vw, 90vw" class="aspect-[390/844] w-full rounded-[28px] border-[6px] border-ink object-cover object-top" />
-              ) : (
-                <div class="flex aspect-[390/844] w-full items-center justify-center rounded-[28px] border-[6px] border-dashed border-muted p-6 text-center meta">
-                  PLACEHOLDER · {shot.alt}
-                </div>
-              )}
+              <Image src={shot.src} alt={shot.alt} widths={[320, 640]} sizes="(min-width: 768px) 22vw, 90vw" class="w-full rounded-[28px] border-[6px] border-ink" />
               <figcaption class="meta">{shot.caption}</figcaption>
             </figure>
           ))}
@@ -102,6 +94,7 @@ const shots = screens[project.id] ?? [];
     }
 
     {study.data.diagram && <FlowDiagram {...study.data.diagram} />}
+    {study.data.architecture && <OdinArchitecture {...study.data.architecture} />}
 
     <div class="case-body reveal">
       <Content />
@@ -166,6 +159,14 @@ const shots = screens[project.id] ?? [];
   .case-body :global(li + li) {
     margin-top: 0.5rem;
   }
+  .case-body :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+  }
+  .case-body :global(a:hover) {
+    text-decoration-thickness: 2px;
+  }
   .case-body :global(:is(p, ul):has(+ h2)),
   .case-body :global(:is(p, ul):last-child) {
     margin-bottom: 2.5rem;
@@ -175,8 +176,11 @@ const shots = screens[project.id] ?? [];
       grid-template-columns: 16rem minmax(0, 1fr);
       column-gap: 3rem;
     }
+    /* The heading spans two rows, so a short first paragraph does not stretch to its height. */
     .case-body :global(h2) {
       grid-column: 1;
+      grid-row: span 2;
+      padding-bottom: 1.5rem;
     }
     .case-body :global(:is(p, ul)) {
       grid-column: 2;
