@@ -1,6 +1,6 @@
 # progamesigner.com 2026 改版與作品集計畫
 
-> 狀態：M1 至 M3 於 2026-10-13 完成，M4 於 2026-12-24 完成，下一步 M5 上線。Swiss v2 設計稿已確認。新站在 `site/`。2026-12-22 接上改用 Cloudflare Workers 部署的 main，分支預覽改建 `site/`，正式站不變。
+> 狀態：M1 至 M3 於 2026-10-13 完成，M4 於 2026-12-24 完成，並於同日上線（M5）。Swiss v2 設計稿已確認。新站在 `site/`。2026-12-22 接上改用 Cloudflare Workers 部署的 main，分支預覽改建 `site/`。
 > 盤點日期：2026-10-13。版本號為當日 npm／repo 查證值，動工時再確認。
 
 ## 1. 現況盤點
@@ -304,10 +304,11 @@ accent 備選：鼠尾草綠 `#5E7F6B`、灰藍 `#4F6D8F`、赭黃 `#B8862E`，�
 
 ### M5 上線
 
-- [ ] 以 Partytown 接上 GA4（Enhanced Measurement 記錄外連點擊），移除 AMP、GA UA 與舊的 cookie 同意框。
-- [ ] 比對舊站網址，必要時在 `netlify.toml` 加 redirect。
-- [ ] 更新 README。
-- [ ] 使用者確認 deploy preview 後，由使用者合併並切換 production。
+- [x] 以 Partytown 接上 GA4（Enhanced Measurement 記錄外連點擊）；AMP、GA UA 與舊的 cookie 同意框隨舊站一起下線。
+- [x] 比對舊站網址：`/en/` 以 `site/public/_redirects` 轉到 `/`。
+- [x] 更新 README。
+- [x] 使用者確認預覽後切換 production（2026-12-24）。
+- [ ] 移除根目錄不再使用的 Hugo 檔案。
 
 完成條件：正式站切換完成，舊網址不 404。
 

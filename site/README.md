@@ -1,6 +1,6 @@
 # progamesigner.com (Astro)
 
-The 2026 redesign of progamesigner.com, built with [Astro](https://astro.build), Tailwind CSS and a small amount of React. The current production site is still the Hugo project at the repository root; this directory replaces it at launch.
+The 2026 redesign of progamesigner.com, built with [Astro](https://astro.build), Tailwind CSS and a small amount of React. It replaced the Hugo project at the repository root on 2026-12-24.
 
 ## Develop
 
