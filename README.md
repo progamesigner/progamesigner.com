@@ -13,7 +13,7 @@ npm run dev      # local dev server
 npm run build    # production build into site/dist/
 ```
 
-The Hugo files at the repository root are the previous version of the site. Nothing builds or deploys them any more.
+`assets/` holds the original artwork for the logo and favicon.
 
 ## Deploying to Cloudflare
 

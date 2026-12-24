@@ -1,6 +1,0 @@
-{{- $height := .Get "height" -}}
-{{- $image := .Get "image" -}}
-{{- $name := .Get "name" -}}
-{{- $width := .Get "width" -}}
-
-{{- dict "name" $name "image" $image "width" $width "height" $height | partial "image.html" -}}

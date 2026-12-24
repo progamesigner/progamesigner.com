@@ -2,9 +2,7 @@
   "name": "progamesigner.com",
   "description": "progamesigner.com",
   "keywords": [
-    "progamesigner",
-    "hugo",
-    "scss"
+    "progamesigner"
   ],
   "author": "Yang Sheng Han <progamesigner@gmail.com>",
   "license": "MIT",
@@ -14,28 +12,7 @@
   },
   "scripts": {
     "deploy": "cd deploy && cf build && cf deploy --prebuilt",
-    "deploy:prod": "hugo --environment production --enableGitInfo --minify",
-    "deploy:watch": "hugo serve --buildDrafts --buildFuture --environment development",
-    "build:dev": "hugo --buildDrafts --buildFuture --environment development",
-    "build": "npm run deploy:prod",
     "preview": "cd deploy && cf dev"
-  },
-  "devDependencies": {
-    "@fullhuman/postcss-purgecss": "^9.1.0",
-    "bulma": "^0.9.3",
-    "cssnano": "^10.1.1",
-    "eslint": "^7.29.0",
-    "eslint-config-standard": "^16.0.3",
-    "eslint-plugin-import": "^2.23.4",
-    "eslint-plugin-node": "^11.1.0",
-    "eslint-plugin-promise": "^5.1.0",
-    "eslint-plugin-standard": "^5.0.0",
-    "postcss-cli": "^8.3.1"
-  },
-  "overrides": {
-    "file-entry-cache": {
-      "flat-cache": "4.0.1"
-    }
   },
   "workspaces": [
     "deploy"
