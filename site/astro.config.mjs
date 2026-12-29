@@ -57,5 +57,6 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    build: { license: { fileName: 'licenses/dependencies.json' } },
   },
 });

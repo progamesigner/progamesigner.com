@@ -1,0 +1,166 @@
+---
+import { readFileSync } from 'node:fs';
+import { localeFromUrl, translator } from '../i18n/ui';
+import Base from '../layouts/Base.astro';
+
+interface Notice {
+  name: string;
+  version: string;
+  identifier: string;
+  github: string;
+  text: string;
+}
+
+const read = (path: string) => readFileSync(path, 'utf8');
+const github = (repository: string | { url: string }) =>
+  `https://github.com/${(typeof repository === 'string' ? repository : repository.url).replace(/^.*github.com[:/]|^github:/, '').replace(/\.git$/, '')}`;
+const notice = (name: string): Notice => {
+  const pkg = JSON.parse(read(`node_modules/${name}/package.json`));
+  return {
+    name,
+    version: pkg.version,
+    identifier: pkg.license,
+    github: github(pkg.repository),
+    text: read(`node_modules/${name}/LICENSE`),
+  };
+};
+const dependencies = JSON.parse(read('dist/licenses/dependencies.json')) as Notice[];
+for (const entry of dependencies)
+  entry.github = github(JSON.parse(read(`node_modules/${entry.name}/package.json`)).repository);
+const notices = {
+  site: [
+    {
+      name: 'progamesigner.com',
+      version: '',
+      identifier: 'MIT',
+      github: github(JSON.parse(read('../package.json')).repository),
+      text: read('../LICENSE'),
+    },
+  ],
+  fonts: [
+    { ...notice('@fontsource-variable/archivo'), name: 'Archivo' },
+    { ...notice('@fontsource/ibm-plex-mono'), name: 'IBM Plex Mono' },
+    {
+      name: 'Noto Sans TC',
+      version: '',
+      identifier: 'OFL-1.1',
+      github: 'https://github.com/notofonts/noto-cjk',
+      text: read('licenses/NotoSansTC-OFL.txt'),
+    },
+  ],
+  packages: [
+    ...dependencies,
+    notice('tailwindcss'),
+    ...(process.env.PUBLIC_GA_ID ? [notice('@qwik.dev/partytown')] : []),
+  ],
+};
+const t = translator(localeFromUrl(Astro.url));
+const groups = ['site', 'fonts', 'packages'] as const;
+---
+
+<Base title={t('licenses.title')}>
+  <div class="mx-auto flex max-w-7xl flex-col gap-16 px-4 pt-6 sm:px-8">
+    <header class="flex flex-col gap-8 border-t border-ink pt-3">
+      <p class="meta">Yang Sheng Han — {t('hero.role')}</p>
+      <h1 class="display text-[clamp(3rem,11vw,9rem)] tracking-[-0.025em]">
+        {t('licenses.title')}<span class="text-accent">.</span>
+      </h1>
+    </header>
+    {
+      groups.map((group) => (
+        <section aria-labelledby={`licenses-${group}`}>
+          <h2 id={`licenses-${group}`} class="border-b-2 border-ink pb-3 text-[13px] font-extrabold tracking-[0.06em] uppercase">
+            {t(`licenses.${group}`)}
+          </h2>
+          <div class="license-list">
+            {notices[group].map((entry) => {
+              if (!entry.text?.trim()) throw new Error(`Missing license: ${entry.name}`);
+              return (
+                <div class="license-row">
+                  <details>
+                    <summary><span class="license-summary">
+                      <span class="license-name">{entry.name.split(/(?<=[/.-])/).map((part) => <span>{part}<wbr /></span>)}</span>
+                      <span class="license-meta">
+                        {entry.version && <span class="license-version">{entry.version}</span>}
+                        <span class="license-tag">{entry.identifier}</span>
+                      </span>
+                    </span></summary>
+                    <pre lang="en">{entry.text}</pre>
+                  </details>
+                  <a class="link license-github" href={entry.github}>GitHub ↗</a>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .license-list :global(.license-row) {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .license-list :global(details) {
+    flex: 1;
+    min-width: 0;
+  }
+  .license-list :global(.license-github) {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .license-list :global(summary) {
+    padding: 1.25rem 0;
+    cursor: pointer;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+  .license-list :global(summary::marker) {
+    color: var(--color-accent);
+  }
+  .license-list :global(.license-summary) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem;
+    max-width: calc(100% - 1.25rem);
+  }
+  .license-list :global(.license-name) {
+    min-width: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .license-list :global(.license-meta) {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: baseline;
+    gap: 0.5rem;
+    white-space: nowrap;
+  }
+  .license-list :global(.license-version) {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .license-list :global(.license-tag) {
+    display: inline-block;
+    border: 1px solid var(--color-rule);
+    padding: 0.125rem 0.375rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .license-list :global(pre) {
+    margin: 0 0 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-rule);
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>
