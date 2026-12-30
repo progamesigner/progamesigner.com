@@ -163,4 +163,18 @@ const groups = ['site', 'fonts', 'packages'] as const;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
+  @media (width < 40rem) {
+    .license-list :global(.license-row) {
+      position: relative;
+      display: block;
+    }
+    .license-list :global(summary) {
+      padding-right: 6rem;
+    }
+    .license-list :global(.license-github) {
+      position: absolute;
+      top: 1.5rem;
+      right: 0;
+    }
+  }
 </style>
